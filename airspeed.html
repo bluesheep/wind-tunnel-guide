@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airspeed display | Build a wind tunnel</title>
+<meta name="description" content="A small screen on the frame that shows the speed of the air in m/s, km/h or mph.">
+<meta property="og:title" content="Airspeed display | Build a wind tunnel">
+<meta property="og:description" content="A small screen on the frame that shows the speed of the air in m/s, km/h or mph.">
+<meta property="og:image" content="img/social.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=66870f2f">
+<script src="assets/site.js?v=66870f2f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="guide">
+<nav class="menu" aria-label="Guide"><a class="home" href="index.html"><svg class="tunnel small" viewBox="-790 -270 1720 540" aria-hidden="true"><g class="zone"><path d="M-770-250H-420V250H-770Z"/></g><g class="zone"><path d="M-420,-250.0 -360,-246.5 -300,-228.3 -240,-194.8 -180,-155.2 -120,-121.7 -60,-103.5 0,-100.0 0,100.0 -60,103.5 -120,121.7 -180,155.2 -240,194.8 -300,228.3 -360,246.5 -420,250.0Z"/></g><g class="zone"><path d="M0-100H540V100H0Z"/></g><g class="zone"><path d="M540-100L660-124V124L540 100Z"/><path d="M660-122H909V122H660Z"/></g><path class="kit on" d="M500-26h90v46h-90z"/><path class="kit" d="M220 122h100v72h-86z"/><path class="kit" d="M215-206l84-44 18 36-84 44z"/><path class="kit" d="M-500 250v-120h70v12h-52v108z"/></svg><span>Build a wind tunnel</span></a><details open><summary>Contents</summary><section><h2>Get ready</h2><ul><li><a href="start.html">Before you start</a></li><li><a href="shopping.html">Shopping list</a></li></ul></section><section><h2>Build the tunnel</h2><ul><li><a href="test-section.html">Test section</a></li><li><a href="contraction.html">Contraction</a></li><li><a href="inlet.html">Inlet box</a></li><li><a href="exhaust-fan.html">Exhaust and fan</a></li></ul></section><section><h2>Add the instruments</h2><ul><li><a href="airspeed.html" aria-current=page>Airspeed display</a></li><li><a href="balance.html">Force balance</a></li><li><a href="smoke.html">Smoke</a></li><li><a href="light.html">Light and camera</a></li></ul></section><section><h2>Run it</h2><ul><li><a href="labels.html">Labels</a></li><li><a href="first-run.html">First run</a></li></ul></section><section><h2>Look things up</h2><ul><li><a href="parts.html">All the parts</a></li><li><a href="details.html">Details needed<span class=count>25</span></a></li></ul></section></details></nav><main id="main"><h1>Airspeed display</h1><p class="lead">A small screen on the frame that shows the speed of the air in m/s, km/h or mph.</p><figure class="stagepic"><img src="img/rig-airspeed.webp" width="1117" height="506" alt="The whole tunnel with the airspeed display in yellow" loading="lazy"></figure>
+
+<h2>How it works</h2>
+<p>A Pitot tube faces the wind. The hole at its tip feels the air ramming into it, and the holes along its side don't. The sensor measures the difference between the two, and the display turns that into speed:</p>
+<p><code>speed = √(2 × pressure difference ÷ air density)</code></p>
+<p>At 10 m/s the difference is only about 60 Pa, so even a small leak matters. The display can read up to about 28 m/s.</p>
+
+<h2>Solder the board</h2>
+<div class="pair">
+<figure class="fig"><img src="img/perf-board.webp" width="784" height="735" alt="A green perf board with numbered rows beside the back of the ESP32-C6 display board" loading="lazy"><figcaption>The perf board next to the back of the display board. Rows are numbered 1 to 24.</figcaption></figure>
+<figure class="fig"><img src="img/airspeed-inside.webp" width="1038" height="242" alt="The case cut in half lengthways, showing the board, display and sensor" loading="lazy"><figcaption>The finished stack, cut in half. USB is on the left and the sensor's ports are on the right.</figcaption></figure>
+</div>
+<ol class="steps">
+<li>Put the board in the case before you solder anything. The end marked 24 goes to the USB hole. If it's tight, file up to 0.6 mm off the end marked 1.</li>
+<li>Fit the two 11-pin sockets in rows 21 to 11, in the 2nd and 9th holes across. Plug the display in to hold them straight while you solder.</li>
+<li>Fit the JST header in row 2, in the 4th to 7th holes.</li>
+<li>Look at it from the screen side with USB at the top. The socket on the left carries power and data. Wire it as in the table.</li>
+<li>Trim every leg underneath to less than 2.5 mm.</li>
+<li>Use a meter to check that the red wire reaches the sensor's VDD pin. This is the one mistake that kills the sensor.</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>Wire</th><th>Sensor pin</th><th>Display pin</th><th>Board row</th></tr></thead>
+<tbody>
+<tr><td>Black</td><td>3, GND</td><td>GND</td><td>19</td></tr>
+<tr><td>Red</td><td>2, VDD</td><td>3V3, never 5 V</td><td>18</td></tr>
+<tr><td>Yellow</td><td>1, SCL</td><td>SCL (GPIO19)</td><td>17</td></tr>
+<tr><td>Blue</td><td>4, SDA</td><td>SDA (GPIO18)</td><td>16</td></tr>
+</tbody></table></div>
+
+<h2>Load the program</h2>
+<p>You need a computer with <a href="https://docs.espressif.com/projects/esptool/en/latest/esp32c6/">esptool</a> and <a href="https://docs.micropython.org/en/latest/reference/mpremote.html">mpremote</a>. Loading MicroPython wipes the demo that came on the board.</p>
+<ol class="steps">
+<li>Install the two tools: <code>pip install esptool mpremote</code>.</li>
+<li>Download the latest <a href="https://micropython.org/download/ESP32_GENERIC_C6/">MicroPython for ESP32-C6</a>. We used v1.29.0.</li>
+<li>Download and unzip <a href="download/airspeed-firmware.zip">our program</a>, and open a terminal in its folder.</li>
+<li>Plug the display in and find its port. On a Mac, <code>ls /dev/cu.*</code> shows it, usually as <code>/dev/cu.usbmodem101</code>.</li>
+<li>Run the commands below, with your port and your file name.</li>
+</ol>
+<pre><code>esptool --port /dev/cu.usbmodem101 erase-flash
+esptool --port /dev/cu.usbmodem101 write-flash 0 ESP32_GENERIC_C6-v1.29.0.bin
+PORT=/dev/cu.usbmodem101 ./deploy.sh</code></pre>
+<p>If it's stuck on "Connecting", hold BOOT, tap RESET, let go of BOOT, and run the command again.</p>
+<p>Then test one thing at a time, in this order:</p>
+<pre><code>mpremote connect /dev/cu.usbmodem101 run lcd_test.py
+mpremote connect /dev/cu.usbmodem101 run i2c_scan.py
+mpremote connect /dev/cu.usbmodem101 run touch_test.py
+mpremote connect /dev/cu.usbmodem101 reset</code></pre>
+<p>The scan should find the sensor at <code>0x25</code>. If black shows as white, run <code>invert_test.py</code> too.</p>
+<aside class="gap" id="D21"><p class="q"><a href="details.html#D21">D21</a> <strong>Detail needed:</strong> Which way up does the airspeed screen need to be?</p><p>The code is set to ROTATION = 90. We need to know if the fitted display uses 90 or 270.</p></aside>
+
+<h2>Put it in the case</h2>
+<figure class="fig"><img src="img/airspeed-apart.webp" width="830" height="798" alt="The case with its lid lifted off, showing the display and the sensor" loading="lazy"><figcaption>Everything goes straight down into the base, and the lid holds it there.</figcaption></figure>
+<ol class="steps">
+<li>Press two M3 inserts into the base.</li>
+<li>Lower the board in, display up, USB towards its hole.</li>
+<li>Drop the sensor in at the other end so its two ports slide down the slots. Plug its lead in.</li>
+<li>Tuck the lid's plain end under the lip, lower it, and fit two M3 × 8 countersunk screws.</li>
+</ol>
+<article class="part" id="part-airspeed_case_base"><div class="pic"><img src="img/part-airspeed_case_base.webp" width="756" height="511" loading="lazy" alt="Airspeed display, base, 3D-printed part"><button type="button" class="spin" data-stl="stl/airspeed_case_base.stl">Turn it in 3D</button></div><div class="about"><h3>Airspeed display, base</h3><p class="state ok">Printed and fitted</p><p>Holds the circuit board and the pressure sensor. The sensor's two ports stick out through slots in the end wall.</p><dl><dt>Print</dt><dd>1</dd><dt>Material</dt><dd><span class="mat">PLA</span></dd><dt>Size</dt><dd>96 × 34 × 25 mm</dd><dt>Weight if solid</dt><dd>24 g</dd><dt>Settings</dt><dd>0.20 mm Standard, 3 walls, 15% gyroid</dd><dt>On the bed</dt><dd>Floor down</dd><dt>Supports</dt><dd>None</dd><dt>Hardware</dt><dd>2 M3 inserts</dd></dl><p class="get"><a href="stl/airspeed_case_base.stl" download>Download STL</a></p></div></article>
+<article class="part" id="part-airspeed_case_lid"><div class="pic"><img src="img/part-airspeed_case_lid.webp" width="754" height="425" loading="lazy" alt="Airspeed display, lid, 3D-printed part"><button type="button" class="spin" data-stl="stl/airspeed_case_lid.stl">Turn it in 3D</button></div><div class="about"><h3>Airspeed display, lid</h3><p class="state ok">Printed and fitted</p><p>Two fingers on the lid fill the port slots and hold the sensor down.</p><dl><dt>Print</dt><dd>1</dd><dt>Material</dt><dd><span class="mat">PLA</span></dd><dt>Size</dt><dd>95 × 32 × 8 mm</dd><dt>Weight if solid</dt><dd>4 g</dd><dt>Settings</dt><dd>0.20 mm Standard, 3 walls, 15% gyroid</dd><dt>On the bed</dt><dd>Outside face down</dd><dt>Supports</dt><dd>None</dd><dt>Hardware</dt><dd>2 M3 × 8 countersunk</dd></dl><p class="get"><a href="stl/airspeed_case_lid.stl" download>Download STL</a></p></div></article>
+
+<h2>Put it on the tunnel</h2>
+<figure class="fig"><img src="img/airspeed-fitted.webp" width="727" height="675" alt="The display in its orange holster on an aluminium upright" loading="lazy"><figcaption>The holster on the right-hand upright. The screen tips up 15° so you can read it standing.</figcaption></figure>
+<ol class="steps">
+<li>Drop an M5 T-nut into the front of the upright between the test section and the exhaust chamber.</li>
+<li>Bolt the holster on with one M5 × 10. The ridge on its back sits in the groove and stops it turning.</li>
+<li>Slide the case in from the right until it stops.</li>
+<li>Fit the Pitot tube so its tip points straight into the wind, clear of the walls.</li>
+<li>Push the tube from the tip hole onto the sensor's <strong>+</strong> port, and the tube from the side holes onto the <strong>−</strong> port.</li>
+<li>Tighten the bolt again after a week. PLA slowly gives way under a bolt head.</li>
+</ol>
+<article class="part" id="part-airspeed_case_mount"><div class="pic"><img src="img/part-airspeed_case_mount.webp" width="360" height="755" loading="lazy" alt="Airspeed display, holster, 3D-printed part"><button type="button" class="spin" data-stl="stl/airspeed_case_mount.stl">Turn it in 3D</button></div><div class="about"><h3>Airspeed display, holster</h3><p class="state ok">Printed and fitted</p><p>Bolts to the upright and tips the screen up 15°. The case slides in from the right.</p><dl><dt>Print</dt><dd>1</dd><dt>Material</dt><dd><span class="mat">PLA</span></dd><dt>Size</dt><dd>45 × 42 × 100 mm</dd><dt>Weight if solid</dt><dd>37 g</dd><dt>Settings</dt><dd>0.20 mm Strength, 4 walls, 20% gyroid</dd><dt>On the bed</dt><dd>Standing on the end that has the stop</dd><dt>Supports</dt><dd>None</dd><dt>Hardware</dt><dd>1 M5 × 10 cap head, 1 M5 T-nut</dd></dl><p class="get"><a href="stl/airspeed_case_mount.stl" download>Download STL</a></p></div></article>
+<aside class="gap" id="D8"><p class="q"><a href="details.html#D8">D8</a> <strong>Detail needed:</strong> Which Pitot tube is fitted, and what holds it?</p><p>The exhaust chamber has a 4.1 mm hole for one, and there is a separate printed holder. We need the tube's type, diameter and length, and which holder is in use.</p></aside>
+<article class="part" id="part-pitot_holder"><div class="pic"><img src="img/part-pitot_holder.webp" width="384" height="727" loading="lazy" alt="Pitot tube holder, 3D-printed part"></div><div class="about"><h3>Pitot tube holder</h3><p class="state todo">Not confirmed as fitted</p><p>A separate holder for the Pitot tube. The exhaust chamber also has a hole for one, and we don't know which is in use.</p><dl><dt>Print</dt><dd>1</dd><dt>Material</dt><dd><span class="mat">Not recorded</span></dd><dt>Size</dt><dd>15 × 32 × 42 mm</dd><dt>Weight if solid</dt><dd>12 g</dd></dl><p class="get"><a class="held" href="details.html#D1">Download held back: see detail D1</a></p></div></article>
+
+<h2>Use it</h2>
+<ul>
+<li><strong>Zero:</strong> with the fan off, hold the left third of the screen for about a second. It also does this by itself 3 seconds after you plug it in.</li>
+<li><strong>Units:</strong> tap the middle.</li>
+<li><strong>Clear the highest reading:</strong> tap the right.</li>
+<li><strong>Switch between the wide and tall layouts:</strong> tap the screen in the first 3 seconds after you plug it in.</li>
+</ul>
+<p>If the speed stays at zero or goes negative with the fan on, swap the two tubes. Below about 5 m/s the second decimal place is just noise.</p>
+<nav class="turn" aria-label="Next and previous page"><a rel="prev" href="exhaust-fan.html">Back: Exhaust and fan</a><a rel="next" href="balance.html">Next: Force balance</a></nav></main>
+<footer>A wind tunnel for testing small models, designed and printed at home. This guide is still being written: <a href="details.html">see what's missing</a>.</footer>
+</div>
+</body>
+</html>

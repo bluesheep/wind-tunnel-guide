@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Force balance | Build a wind tunnel</title>
+<meta name="description" content="The model stands on a strut through the floor. Two load cells underneath measure drag and lift.">
+<meta property="og:title" content="Force balance | Build a wind tunnel">
+<meta property="og:description" content="The model stands on a strut through the floor. Two load cells underneath measure drag and lift.">
+<meta property="og:image" content="img/social.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=66870f2f">
+<script src="assets/site.js?v=66870f2f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="guide">
+<nav class="menu" aria-label="Guide"><a class="home" href="index.html"><svg class="tunnel small" viewBox="-790 -270 1720 540" aria-hidden="true"><g class="zone"><path d="M-770-250H-420V250H-770Z"/></g><g class="zone"><path d="M-420,-250.0 -360,-246.5 -300,-228.3 -240,-194.8 -180,-155.2 -120,-121.7 -60,-103.5 0,-100.0 0,100.0 -60,103.5 -120,121.7 -180,155.2 -240,194.8 -300,228.3 -360,246.5 -420,250.0Z"/></g><g class="zone"><path d="M0-100H540V100H0Z"/></g><g class="zone"><path d="M540-100L660-124V124L540 100Z"/><path d="M660-122H909V122H660Z"/></g><path class="kit" d="M500-26h90v46h-90z"/><path class="kit on" d="M220 122h100v72h-86z"/><path class="kit" d="M215-206l84-44 18 36-84 44z"/><path class="kit" d="M-500 250v-120h70v12h-52v108z"/></svg><span>Build a wind tunnel</span></a><details open><summary>Contents</summary><section><h2>Get ready</h2><ul><li><a href="start.html">Before you start</a></li><li><a href="shopping.html">Shopping list</a></li></ul></section><section><h2>Build the tunnel</h2><ul><li><a href="test-section.html">Test section</a></li><li><a href="contraction.html">Contraction</a></li><li><a href="inlet.html">Inlet box</a></li><li><a href="exhaust-fan.html">Exhaust and fan</a></li></ul></section><section><h2>Add the instruments</h2><ul><li><a href="airspeed.html">Airspeed display</a></li><li><a href="balance.html" aria-current=page>Force balance</a></li><li><a href="smoke.html">Smoke</a></li><li><a href="light.html">Light and camera</a></li></ul></section><section><h2>Run it</h2><ul><li><a href="labels.html">Labels</a></li><li><a href="first-run.html">First run</a></li></ul></section><section><h2>Look things up</h2><ul><li><a href="parts.html">All the parts</a></li><li><a href="details.html">Details needed<span class=count>25</span></a></li></ul></section></details></nav><main id="main"><h1>Force balance</h1><p class="lead">The model stands on a strut through the floor. Two load cells underneath measure drag and lift.</p><figure class="stagepic"><img src="img/rig-balance.webp" width="1117" height="506" alt="The whole tunnel with the balance electronics case in yellow" loading="lazy"></figure>
+
+<h2>The strut and load cells</h2>
+<aside class="gap" id="D2"><p class="q"><a href="details.html#D2">D2</a> <strong>Detail needed:</strong> How does the strut reach the two load cells?</p><p>We need drawings or photos of the strut, how the model sits on it, the hole in the floor, how each load cell is mounted, and what stops one cell feeling the other's load.</p></aside>
+<p>Until we have that, these are the rules any design has to follow:</p>
+<ul>
+<li>The strut goes through the floor without touching it. If it rubs, the floor carries part of the load and the reading is wrong.</li>
+<li>One cell bends along the wind (drag) and the other bends up and down (lift).</li>
+<li>Each cell is fixed at one end only, so it can bend.</li>
+<li>Nothing hangs off the cells except the strut. Leave the wires slack.</li>
+</ul>
+
+<h2>Wire it up</h2>
+<p>Everything except the load cells just plugs together.</p>
+<figure class="drawing">
+<svg viewBox="0 0 700 250" role="img" aria-label="The Core2 port A connects to the PaHub input. PaHub channel 0 goes to the drag Weight unit and load cell. Channel 1 goes to the lift Weight unit and load cell.">
+<g fill="#e4eaed" stroke="#15222c" stroke-width="2"><rect x="10" y="85" width="120" height="80"/><rect x="215" y="85" width="120" height="80"/><rect x="420" y="25" width="120" height="70"/><rect x="420" y="155" width="120" height="70"/><rect x="600" y="35" width="90" height="50"/><rect x="600" y="165" width="90" height="50"/></g>
+<g stroke="#1f638f" stroke-width="4" fill="none"><path d="M130 125h85M335 105h40V60h45M335 145h40v45h45M540 60h60M540 190h60"/></g>
+<text class="big" x="22" y="118">Core2</text><text x="22" y="142">Port A (red)</text>
+<text class="big" x="227" y="118">PaHub</text><text x="227" y="142">address 0x70</text>
+<text class="big" x="432" y="55">Weight-I2C</text><text x="432" y="78">0x26</text>
+<text class="big" x="432" y="185">Weight-I2C</text><text x="432" y="208">0x26</text>
+<text class="big" x="612" y="66">Drag</text><text class="big" x="612" y="196">Lift</text>
+<text class="dim" x="342" y="50">channel 0</text><text class="dim" x="342" y="212">channel 1</text>
+</svg>
+<figcaption>Both Weight units use the same address, so each needs its own channel on the PaHub.</figcaption>
+</figure>
+<aside class="gap" id="D17"><p class="q"><a href="details.html#D17">D17</a> <strong>Detail needed:</strong> Which load-cell wire goes to which terminal?</p><p>M5Stack doesn't publish the order. Write down the four wire colours against the four terminals on the working rig.</p></aside>
+
+<h2>Load the program</h2>
+<ol class="steps">
+<li>Follow M5Stack's guide to put <a href="https://docs.m5stack.com/en/uiflow2/uiflow_web">UIFlow2 on the Core2</a> with their M5Burner app.</li>
+<li>Download and unzip <a href="download/balance-firmware.zip">our two programs</a>, <code>calibrate.py</code> and <code>lift_drag.py</code>.</li>
+<li>Run <code>calibrate.py</code> from the UIFlow2 web page. Two large numbers should appear and change when you press on each cell.</li>
+<li>Press the drag cell. If the lift number changes instead, swap the two cables on the PaHub.</li>
+</ol>
+
+<h2>Calibrate</h2>
+<p>Do this with the cells in their final positions. Our numbers won't work on your cells.</p>
+<ol class="steps">
+<li>With nothing on the strut, wait for the numbers to settle. Write both down.</li>
+<li>Weigh your calibration weight on kitchen scales.</li>
+<li>Pull the strut downstream with exactly that weight, using a thread over a pulley. Write down the new drag number.</li>
+<li>Take it off. Stand the same weight on the strut and write down the new lift number. This pushes down, so its weight goes in as a negative number.</li>
+<li>Put all six numbers in the calibration block near the top of <code>lift_drag.py</code>. Set <code>DRAG_SIGN</code> and <code>LIFT_SIGN</code> to 1.</li>
+<li>Save that file on the Core2 as <code>/flash/main.py</code>. In M5Burner's settings, set the boot option to run <code>main.py</code>.</li>
+<li>Load the strut with a second, different weight. The screen should show it within a few grams.</li>
+</ol>
+<p>Divide each change by the weight to get counts per gram. Two of the same cells should come out nearly equal. If they don't, do it again.</p>
+<aside class="gap" id="D18"><p class="q"><a href="details.html#D18">D18</a> <strong>Detail needed:</strong> Has the lift cell been calibrated again?</p><p>The numbers in the code give 3054 counts per gram for drag and 1393 for lift. Two identical cells should nearly match, so lift may read about twice too high.</p></aside>
+
+<h2>Build the case</h2>
+<figure class="fig"><img src="img/balance-apart.webp" width="696" height="830" alt="The balance case seen from behind with its cover dropped, showing three boards in channels" loading="lazy"><figcaption>From behind, with the cover dropped. Three boards slide into channels under the top plate.</figcaption></figure>
+<ol class="steps">
+<li>Press four M3 inserts into the body.</li>
+<li>Drop two M5 T-nuts into the slot under the front bottom rail, 72 mm apart.</li>
+<li>Hold the empty body up to the rail. Fit two M5 × 10 bolts from below with a 4 mm hex key.</li>
+<li>From inside, push the power button rod out through the left wall until its flange stops it.</li>
+<li>Plug a Grove cable into the Core2's red Port A. Slide the Core2 up into the front pocket, screen out.</li>
+<li>Plug the USB-C cable in through the left wall.</li>
+<li>Connect the Core2's cable to the PaHub's input, and a Grove cable to each Weight unit. Slide all three in from the back: PaHub on the left, Weight units in the middle and on the right.</li>
+<li>Plug the Weight units into the PaHub, then plug in the load cells.</li>
+<li>Lift the cover on from below, so its notches pass round the load-cell plugs. Fit four M3 × 8 countersunk screws.</li>
+<li>Tighten the two rail bolts again after a week. You'll have to take the cover and Core2 out to reach them.</li>
+</ol>
+<div class="pair">
+<figure class="fig"><img src="img/balance-front.webp" width="780" height="430" alt="The case from the front, under the rail, with the Core2&#x27;s screen showing" loading="lazy"><figcaption>From the front.</figcaption></figure>
+<figure class="fig"><img src="img/balance-inside.webp" width="780" height="552" alt="The case cut in half from front to back" loading="lazy"><figcaption>Cut in half. The front leans back 15° so you can read the screen from above.</figcaption></figure>
+</div>
+<aside class="gap" id="D20"><p class="q"><a href="details.html#D20">D20</a> <strong>Detail needed:</strong> Did version 2 of the balance case print and fit?</p><p>Version 1 is printed and works. Version 2 adds a push-through power button, a window for the memory card and tighter slots for the boards.</p></aside>
+<article class="part" id="part-balance_case_body"><div class="pic"><img src="img/part-balance_case_body.webp" width="720" height="620" loading="lazy" alt="Balance case, body, 3D-printed part"><button type="button" class="spin" data-stl="stl/balance_case_body.stl">Turn it in 3D</button></div><div class="about"><h3>Balance case, body</h3><p class="state todo">Version 1 is printed and fitted. This newer version isn't printed yet</p><p>Hangs under the test section's front rail. The controller sits at the front, with three small boards in channels behind it.</p><dl><dt>Print</dt><dd>1</dd><dt>Material</dt><dd><span class="mat">PLA</span></dd><dt>Size</dt><dd>90 × 101 × 61 mm</dd><dt>Weight if solid</dt><dd>86 g</dd><dt>Settings</dt><dd>0.20 mm Standard, 4 walls, 20% gyroid</dd><dt>On the bed</dt><dd>Top face down (upside down)</dd><dt>Supports</dt><dd>None</dd><dt>Hardware</dt><dd>2 M5 × 10 cap head, 2 M5 T-nuts, 4 M3 inserts</dd></dl><p class="get"><a href="stl/balance_case_body.stl" download>Download STL</a></p></div></article>
+<article class="part" id="part-balance_case_cover"><div class="pic"><img src="img/part-balance_case_cover.webp" width="677" height="644" loading="lazy" alt="Balance case, cover, 3D-printed part"><button type="button" class="spin" data-stl="stl/balance_case_cover.stl">Turn it in 3D</button></div><div class="about"><h3>Balance case, cover</h3><p class="state todo">Version 1 is printed and fitted. This newer version isn't printed yet</p><p>Closes the bottom and the back, and holds everything in.</p><dl><dt>Print</dt><dd>1</dd><dt>Material</dt><dd><span class="mat">PLA</span></dd><dt>Size</dt><dd>90 × 102 × 61 mm</dd><dt>Weight if solid</dt><dd>41 g</dd><dt>Settings</dt><dd>0.20 mm Standard, 3 walls, 15% gyroid</dd><dt>On the bed</dt><dd>Floor down, back plate standing up</dd><dt>Supports</dt><dd>None</dd><dt>Hardware</dt><dd>4 M3 × 8 countersunk</dd></dl><p class="get"><a href="stl/balance_case_cover.stl" download>Download STL</a></p></div></article>
+<article class="part" id="part-balance_case_plunger"><div class="pic"><img src="img/part-balance_case_plunger.webp" width="228" height="736" loading="lazy" alt="Balance case, power button, 3D-printed part"><button type="button" class="spin" data-stl="stl/balance_case_plunger.stl">Turn it in 3D</button></div><div class="about"><h3>Balance case, power button</h3><p class="state todo">Drawn, not printed yet</p><p>A push rod that reaches the controller's power button from outside the case.</p><dl><dt>Print</dt><dd>1</dd><dt>Material</dt><dd><span class="mat">PLA</span></dd><dt>Size</dt><dd>7 × 7 × 21 mm</dd><dt>Weight if solid</dt><dd>under 1 g</dd><dt>Settings</dt><dd>0.12 mm Fine, 100%</dd><dt>On the bed</dt><dd>Flange down</dd><dt>Supports</dt><dd>None</dd></dl><p class="get"><a href="stl/balance_case_plunger.stl" download>Download STL</a></p></div></article>
+
+<h2>Read it</h2>
+<ul>
+<li><strong>Left button:</strong> set both to zero. Do this with the fan off and nothing touching the model.</li>
+<li><strong>Middle button:</strong> switch between grams and newtons.</li>
+<li><strong>Right button:</strong> clear the highest readings.</li>
+</ul>
+<p>Downforce shows as <strong>negative</strong> lift. That's correct: the model is being pushed down.</p>
+<nav class="turn" aria-label="Next and previous page"><a rel="prev" href="airspeed.html">Back: Airspeed display</a><a rel="next" href="smoke.html">Next: Smoke</a></nav></main>
+<footer>A wind tunnel for testing small models, designed and printed at home. This guide is still being written: <a href="details.html">see what's missing</a>.</footer>
+</div>
+</body>
+</html>

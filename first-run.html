@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First run | Build a wind tunnel</title>
+<meta name="description" content="Check the tunnel empty, then with a model. An empty tunnel that reads steady is worth more than any single result.">
+<meta property="og:title" content="First run | Build a wind tunnel">
+<meta property="og:description" content="Check the tunnel empty, then with a model. An empty tunnel that reads steady is worth more than any single result.">
+<meta property="og:image" content="img/social.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=66870f2f">
+<script src="assets/site.js?v=66870f2f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="guide">
+<nav class="menu" aria-label="Guide"><a class="home" href="index.html"><svg class="tunnel small" viewBox="-790 -270 1720 540" aria-hidden="true"><g class="zone"><path d="M-770-250H-420V250H-770Z"/></g><g class="zone"><path d="M-420,-250.0 -360,-246.5 -300,-228.3 -240,-194.8 -180,-155.2 -120,-121.7 -60,-103.5 0,-100.0 0,100.0 -60,103.5 -120,121.7 -180,155.2 -240,194.8 -300,228.3 -360,246.5 -420,250.0Z"/></g><g class="zone"><path d="M0-100H540V100H0Z"/></g><g class="zone"><path d="M540-100L660-124V124L540 100Z"/><path d="M660-122H909V122H660Z"/></g><path class="kit" d="M500-26h90v46h-90z"/><path class="kit" d="M220 122h100v72h-86z"/><path class="kit" d="M215-206l84-44 18 36-84 44z"/><path class="kit" d="M-500 250v-120h70v12h-52v108z"/></svg><span>Build a wind tunnel</span></a><details open><summary>Contents</summary><section><h2>Get ready</h2><ul><li><a href="start.html">Before you start</a></li><li><a href="shopping.html">Shopping list</a></li></ul></section><section><h2>Build the tunnel</h2><ul><li><a href="test-section.html">Test section</a></li><li><a href="contraction.html">Contraction</a></li><li><a href="inlet.html">Inlet box</a></li><li><a href="exhaust-fan.html">Exhaust and fan</a></li></ul></section><section><h2>Add the instruments</h2><ul><li><a href="airspeed.html">Airspeed display</a></li><li><a href="balance.html">Force balance</a></li><li><a href="smoke.html">Smoke</a></li><li><a href="light.html">Light and camera</a></li></ul></section><section><h2>Run it</h2><ul><li><a href="labels.html">Labels</a></li><li><a href="first-run.html" aria-current=page>First run</a></li></ul></section><section><h2>Look things up</h2><ul><li><a href="parts.html">All the parts</a></li><li><a href="details.html">Details needed<span class=count>25</span></a></li></ul></section></details></nav><main id="main"><h1>First run</h1><p class="lead">Check the tunnel empty, then with a model. An empty tunnel that reads steady is worth more than any single result.</p><h2>Before every run</h2>
+<ol class="steps">
+<li>Grille, guard and both clear panels are on.</li>
+<li>Nothing loose is inside, and the inlet is clear for at least half a metre in front.</li>
+<li>With the fan off, set the airspeed and the balance to zero.</li>
+<li>Tug the model gently. It should move the readings and nothing else.</li>
+</ol>
+
+<h2>Test the empty tunnel</h2>
+<ol class="steps">
+<li>Run speeds 1, 2 and 3 for a minute each. Write down the airspeed once it settles.</li>
+<li>Repeat it. If the two sets differ by more than about 5%, look for a leak or a loose Pitot tube.</li>
+<li>Tape a short thread to a thin wire. Hold it in the middle, then near each wall. It should point straight downstream and barely flutter.</li>
+<li>Run a smoke streak through at speed 1. It should stay one clean line.</li>
+</ol>
+<aside class="gap" id="D19"><p class="q"><a href="details.html#D19">D19</a> <strong>Detail needed:</strong> What does the airspeed display read at speeds 1, 2 and 3 with the fan guard fitted?</p><p>So far: about 10 m/s at speed 3 before the guard went on, an estimate of 6 m/s at speed 1, and nothing for speed 2.</p></aside>
+
+<h2>Measure a model</h2>
+<ol class="steps">
+<li>Measure the drag of the strut on its own at each speed. You'll take this away from every result.</li>
+<li>Fit the model, with its wheels just clear of the floor.</li>
+<li>Fan off: set everything to zero.</li>
+<li>Bring the fan up and wait 20 seconds for the numbers to settle.</li>
+<li>Write down airspeed, drag, lift, room temperature and what you changed.</li>
+<li>Fan off: check the balance goes back to zero. If it doesn't, throw that run away.</li>
+<li>Do each setup three times, and use the average.</li>
+</ol>
+<p>Change <strong>one thing</strong> between runs.</p>
+
+<h2>Turn drag into a number you can compare</h2>
+<p>Drag goes up with speed, so grams from two different speeds can't be compared. The drag coefficient can:</p>
+<p><code>Cd = 2 × drag ÷ (air density × speed² × frontal area)</code></p>
+<p>Use newtons, m/s and m². Air density is about 1.2 kg/m³ in a normal room. For example, 0.10 N at 10 m/s with a frontal area of 0.002 m² gives a Cd of 0.83.</p>
+<p>Keep models small. A common rule of thumb is a frontal area under 5% of the tunnel, which is 2,000 mm² here. Bigger models squeeze the air against the walls and read too high.</p>
+
+<h2>If something looks wrong</h2>
+<div class="scroll"><table>
+<thead><tr><th>What you see</th><th>Try this first</th></tr></thead>
+<tbody>
+<tr><td>Airspeed is zero or negative</td><td>Swap the two tubes on the sensor</td></tr>
+<tr><td>Airspeed is much lower than 10 m/s at speed 3</td><td>Look for leaks at the joints, a blocked inlet, or dirty mesh</td></tr>
+<tr><td>Airspeed jumps about</td><td>Check the Pitot tube is firm and points straight upstream</td></tr>
+<tr><td>Drag creeps up while nothing changes</td><td>Check the strut isn't touching the floor, then set zero again</td></tr>
+<tr><td>Lift and drag seem swapped</td><td>Swap the two cables on the PaHub</td></tr>
+<tr><td>Lift is positive when you expect downforce</td><td>Press down on the model. Lift must go negative. If it goes up, change <code>LIFT_SIGN</code> in the program</td></tr>
+<tr><td>Smoke breaks up before the model</td><td>Use speed 1, then adjust the pump</td></tr>
+</tbody></table></div>
+<nav class="turn" aria-label="Next and previous page"><a rel="prev" href="labels.html">Back: Labels</a><a rel="next" href="parts.html">Next: All the parts</a></nav></main>
+<footer>A wind tunnel for testing small models, designed and printed at home. This guide is still being written: <a href="details.html">see what's missing</a>.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before you start | Build a wind tunnel</title>
+<meta name="description" content="Check your printer is big enough, read the safety notes, and print one small test piece.">
+<meta property="og:title" content="Before you start | Build a wind tunnel">
+<meta property="og:description" content="Check your printer is big enough, read the safety notes, and print one small test piece.">
+<meta property="og:image" content="img/social.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=66870f2f">
+<script src="assets/site.js?v=66870f2f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="guide">
+<nav class="menu" aria-label="Guide"><a class="home" href="index.html"><svg class="tunnel small" viewBox="-790 -270 1720 540" aria-hidden="true"><g class="zone"><path d="M-770-250H-420V250H-770Z"/></g><g class="zone"><path d="M-420,-250.0 -360,-246.5 -300,-228.3 -240,-194.8 -180,-155.2 -120,-121.7 -60,-103.5 0,-100.0 0,100.0 -60,103.5 -120,121.7 -180,155.2 -240,194.8 -300,228.3 -360,246.5 -420,250.0Z"/></g><g class="zone"><path d="M0-100H540V100H0Z"/></g><g class="zone"><path d="M540-100L660-124V124L540 100Z"/><path d="M660-122H909V122H660Z"/></g><path class="kit" d="M500-26h90v46h-90z"/><path class="kit" d="M220 122h100v72h-86z"/><path class="kit" d="M215-206l84-44 18 36-84 44z"/><path class="kit" d="M-500 250v-120h70v12h-52v108z"/></svg><span>Build a wind tunnel</span></a><details open><summary>Contents</summary><section><h2>Get ready</h2><ul><li><a href="start.html" aria-current=page>Before you start</a></li><li><a href="shopping.html">Shopping list</a></li></ul></section><section><h2>Build the tunnel</h2><ul><li><a href="test-section.html">Test section</a></li><li><a href="contraction.html">Contraction</a></li><li><a href="inlet.html">Inlet box</a></li><li><a href="exhaust-fan.html">Exhaust and fan</a></li></ul></section><section><h2>Add the instruments</h2><ul><li><a href="airspeed.html">Airspeed display</a></li><li><a href="balance.html">Force balance</a></li><li><a href="smoke.html">Smoke</a></li><li><a href="light.html">Light and camera</a></li></ul></section><section><h2>Run it</h2><ul><li><a href="labels.html">Labels</a></li><li><a href="first-run.html">First run</a></li></ul></section><section><h2>Look things up</h2><ul><li><a href="parts.html">All the parts</a></li><li><a href="details.html">Details needed<span class=count>25</span></a></li></ul></section></details></nav><main id="main"><h1>Before you start</h1><p class="lead">Check your printer is big enough, read the safety notes, and print one small test piece.</p><figure class="stagepic"><img src="img/rig-all.webp" width="1117" height="506" alt="The finished wind tunnel: inlet box, white contraction, test section, exhaust chamber and black fan" loading="lazy"><figcaption>The finished tunnel. The clear panels are left out so you can see in. Blue parts are the instruments and guards.</figcaption></figure>
+
+<h2>What you need to be able to do</h2>
+<ul>
+<li>3D print in PLA and PETG on a bed of at least 256 × 256 mm. The exhaust chamber is 253 mm across.</li>
+<li>Cut aluminium profile and sheet, or order it cut to size.</li>
+<li>Solder a small circuit board.</li>
+<li>Press brass inserts into plastic with a soldering iron.</li>
+</ul>
+<p>You don't need to write any code. The programs are ready to copy across.</p>
+
+<div class="warn">
+<h3>Safety</h3>
+<ul>
+<li><strong>Fan:</strong> it can take a finger. Unplug it before you reach past the grille or the guard, every time.</li>
+<li><strong>Mains:</strong> the fan runs on 230 V. Have the wiring and the speed controller done or checked by someone qualified.</li>
+<li><strong>Loose things:</strong> nothing loose goes in the test section. Tug the model before each run.</li>
+<li><strong>Smoke:</strong> send the exhaust outdoors, use short bursts, and use plain PG/VG liquid only.</li>
+<li><strong>Children:</strong> an adult runs the fan. The fan guard is sized for people aged 14 and over.</li>
+</ul>
+</div>
+
+<h2>Plastics</h2>
+<div class="scroll"><table>
+<thead><tr><th>Material</th><th>Use it for</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>PLA</td><td>Instrument cases, smoke rake</td><td>Stiff and accurate. Goes soft at about 55 °C.</td></tr>
+<tr><td>PETG</td><td>Fan guard, exhaust chamber, light bracket, panel clips</td><td>Tougher, bends before it breaks, and copes with warm air. The fan is rated for air up to 50 °C.</td></tr>
+</tbody></table></div>
+<p>PETG can bond to a smooth print bed and tear it. Use a textured plate, or a layer of glue stick.</p>
+
+<h2>Print the fit test first</h2>
+<p>Every printer makes holes and gaps a slightly different size. This small plate tells you how yours behaves.</p>
+<article class="part" id="part-fit_test"><div class="pic"><img src="img/part-fit_test.webp" width="763" height="347" loading="lazy" alt="Fit test, 3D-printed part"><button type="button" class="spin" data-stl="stl/fit_test.stl">Turn it in 3D</button></div><div class="about"><h3>Fit test</h3><p class="state todo">Printed in PLA. PETG not done yet</p><p>Shows how tight or loose your printer makes a joint, so you can set the gaps before you print anything big.</p><dl><dt>Print</dt><dd>1 per material</dd><dt>Material</dt><dd><span class="mat">Every material you use</span></dd><dt>Size</dt><dd>110 × 48 × 12 mm</dd><dt>Weight if solid</dt><dd>22 g</dd><dt>Settings</dt><dd>0.20 mm Standard, 3 walls, 15% gyroid</dd><dt>On the bed</dt><dd>Flat, as it comes</dd><dt>Supports</dt><dd>None</dd></dl><p class="get"><a href="stl/fit_test.stl" download>Download STL</a></p></div></article>
+<ol class="steps">
+<li>Print the plate and peg in the plastic you'll use.</li>
+<li>Push the peg into the back row of holes. The number by each hole is the gap on each side, in hundredths of a millimetre.</li>
+<li>Write down the first hole that needs a firm press, the first that pushes in by hand, the first that slides, and the first that drops in.</li>
+<li>Measure the three plain holes. They are drawn as 3, 5 and 8 mm.</li>
+<li>Try a real M3 insert, countersunk screw and nut in the front right corner.</li>
+</ol>
+<p>If your numbers match ours, use the STL files as they are. On our printer, PLA gives: press 0, hand push 0.05, slide 0.10, drop in 0.15 mm. Holes come out 0.06 mm small.</p>
+
+<h2>If your printer is different</h2>
+<p>The instrument parts are drawn in <a href="https://openscad.org/downloads.html">OpenSCAD</a>, so you can rebuild them for your own printer.</p>
+<ol class="steps">
+<li>Download the <a href="download/openscad-source.zip">drawing files</a> and unzip them.</li>
+<li>Put your numbers in <code>lib/printer.scad</code>. Nothing else needs changing.</li>
+<li>In that folder, run <code>make</code>. The new STL files appear in <code>out</code>.</li>
+</ol>
+<p>We used an OpenSCAD development snapshot from October 2026. The 2021 release is too old for these files.</p>
+<nav class="turn" aria-label="Next and previous page"><a rel="next" href="shopping.html">Next: Shopping list</a></nav></main>
+<footer>A wind tunnel for testing small models, designed and printed at home. This guide is still being written: <a href="details.html">see what's missing</a>.</footer>
+</div>
+</body>
+</html>
