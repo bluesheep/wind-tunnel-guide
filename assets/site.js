@@ -28,11 +28,20 @@ const boxes = steps.map((li) => {
   box.setAttribute("aria-label", `Done: ${words.slice(0, 60)}`);
   box.checked = store.get(key) === "1";
   const show = () => li.classList.toggle("done", box.checked);
-  box.addEventListener("change", () => { store.set(key, box.checked); show(); });
+  box.addEventListener("change", () => { store.set(key, box.checked); show(); next(); });
   li.append(box);
   show();
   return box;
 });
+// Gold marks the first step not ticked yet: you are here.
+function next() {
+  const here = boxes.findIndex((b) => !b.checked);
+  steps.forEach((li, i) => {
+    li.classList.toggle("here", i === here);
+    i === here ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current");
+  });
+}
+next();
 if (boxes.length) {
   const clear = document.createElement("button");
   clear.type = "button";
