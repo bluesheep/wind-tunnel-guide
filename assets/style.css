@@ -141,8 +141,7 @@ body > footer a { color: #fff; }
 .stages h4 a::after { content: ""; position: absolute; inset: 0; }
 .stages li:hover h4 a { text-decoration-thickness: 4px; text-decoration-color: var(--gold); }
 .stages p { margin: 0; }
-.what { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: center; }
-.what figure { margin: 0; }
+.what figure { margin: 2rem 0 0; }
 .what img { width: 100%; }
 
 /* ---- Pieces ---- */
@@ -214,6 +213,7 @@ caption { text-align: left; font-family: var(--head); font-size: 1.3rem; padding
 .part dt { color: var(--soft); border-right: 1px solid var(--line); }
 .part .get { border-top: 2px solid var(--navy); padding: .6rem 1.1rem; font-family: var(--head); font-size: 1.15rem; }
 .held { color: var(--red); }
+.only { font: 1rem var(--body); color: var(--soft); margin-left: .6rem; }
 
 .lost main { max-width: 40rem; margin: 12vh auto; padding: 0 1.5rem; }
 .lost h1 { font-size: clamp(2.7rem, 6vw, 4.75rem); }
@@ -237,7 +237,7 @@ caption { text-align: left; font-family: var(--head); font-size: 1.3rem; padding
   body { font-size: 1rem; }
   h2 { font-size: 1.75rem; }
   .hero h1 { font-size: 17.5vw; line-height: .9; }
-  .top, .pair, .what, .part, .stages { grid-template-columns: minmax(0, 1fr); }
+  .top, .pair, .part, .stages { grid-template-columns: minmax(0, 1fr); }
   .top { padding-block: 1.1rem 1.5rem; }
   .top.plain .air { display: none; }
   .part .pic { border-right: 0; border-bottom: 2px solid var(--navy); }
